@@ -10,8 +10,13 @@ trait AuthenticatedApiClientTrait
 {
     private function createAuthenticatedClient(): KernelBrowser
     {
+        return $this->createAuthenticatedClientFor('api_user');
+    }
+
+    private function createAuthenticatedClientFor(string $username, string $password = 'demo'): KernelBrowser
+    {
         $client = static::createClient();
-        $tokens = $this->login($client);
+        $tokens = $this->login($client, $username, $password);
 
         $client->setServerParameter('HTTP_Authorization', sprintf('Bearer %s', $tokens['token']));
 
