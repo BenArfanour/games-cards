@@ -18,6 +18,9 @@ Set on the host or in `.env.local` (never commit):
 | `APP_DEBUG` | `0` | Required |
 | `APP_SECRET` | random 32+ chars | `openssl rand -hex 32` |
 | `DATABASE_URL` | `postgresql://...` | Prod Postgres (or keep SQLite only for demos) |
+| `POSTGRES_DB` | `app` | Required when using bundled Docker Postgres |
+| `POSTGRES_USER` | `app` | Required when using bundled Docker Postgres |
+| `POSTGRES_PASSWORD` | strong password | Required when using bundled Docker Postgres; must match `DATABASE_URL` |
 | `API_USER` | `api_user` | Login username |
 | `API_PASSWORD` | strong password | **Not** `demo` |
 | `JWT_PASSPHRASE` | random string | Lexik key encryption |
